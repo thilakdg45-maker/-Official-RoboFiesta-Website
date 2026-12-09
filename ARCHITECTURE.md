@@ -3,21 +3,7 @@
 Problem statement: **PS2, Official RoboFiesta Website** (Build Your Web hackathon).
 Goal: a fast, mobile-first site where a visitor sees what, when and where, and registers in under a minute.
 
-## 1. High-level overview
-
-```mermaid
-flowchart LR
-  V[Visitor on phone / laptop] -->|HTTPS| H[Static host: Vercel / Netlify]
-  H --> P[index.html + CSS + JS]
-  P --> D[js/data.js<br/>festival, events, schedule, FAQ]
-  P --> R[RF-01 robot + UI interactions]
-  P -->|Register form| API[Supabase REST API<br/>insert-only for public]
-  API --> DB[(Supabase Postgres<br/>registrations)]
-  O[Organizer] -->|login| A[Admin view]
-  A -->|read via auth| DB
-```
-
-## 2. Tech stack
+## 1. Tech stack
 
 | Layer | Choice | Why |
 |---|---|---|
@@ -28,7 +14,7 @@ flowchart LR
 | Database (bonus) | Supabase Postgres | Real stored registrations viewable by organizers |
 | Hosting | Vercel or Netlify | Free HTTPS, auto-deploy on every push |
 
-## 3. Folder structure
+## 2. Folder structure
 
 ```
 robofiesta/
@@ -43,7 +29,7 @@ robofiesta/
 └── README.md
 ```
 
-## 4. Page sections
+## 3. Page sections
 
 1. **Header**: logo, section links, theme switch (Light / Inferno / Spectrum), Register button, mobile menu.
 2. **Hero**: fest name, dates, venue, Register Now, interactive robot RF-01, hologram panel, live countdown.
@@ -52,14 +38,14 @@ robofiesta/
 5. **Registration**: validated form, confirmation message and RoboPass.
 6. **Sponsors, FAQ, Contact**: with clearly marked placeholders where details are not confirmed.
 
-## 5. Data flow
+## 4. Data flow
 
 - On load, `main.js` reads `RF_DATA` from `data.js` and renders facts, events and the schedule.
 - Missing values (`null`) render as a dashed **TBA** badge, so nothing is invented.
 - Countdown runs only when `openingAt` is set; otherwise it shows "Opening date to be announced".
 - Registration: client-side validation, then insert into Supabase `registrations` table. The success message shows only after the insert succeeds.
 
-## 6. Database (registrations)
+## 5. Database (registrations)
 
 | Column | Type | Notes |
 |---|---|---|
@@ -73,7 +59,7 @@ robofiesta/
 
 Security: Row Level Security allows the public to **insert only**; only signed-in organizers can **read**. Only the public anon key is used in the browser, never the service key.
 
-## 7. Interactivity
+## 6. Interactivity
 
 - RF-01 robot: power-on, walk-in, idle breathing, head and eye tracking, wave on click, pointing, celebration, sleep after inactivity, 5-click dance.
 - Hologram panel reacts to hovered events; accent colour changes by event category.
