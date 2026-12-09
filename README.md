@@ -19,7 +19,7 @@ All festival content lives in `js/data.js`. Anything set to `null` shows on the 
 ## Run locally
 Open `index.html` in a browser, or run `npx serve .` in this folder.
 
-## Features so far
+## Features so far (Phase 1)
 - Cinematic arena hero: parallax layers, animated floor grid, light streaks, ember particles
 - RF-01 robot: power-on, walk-in, idle, head/eye tracking, wave, point, celebrate, sleep after 25 s idle, 5-click dance
 - "Meet RF-01" guided tour; hologram panel scans whichever event you hover
