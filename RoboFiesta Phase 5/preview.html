@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>RoboFiesta'26 · Desktop &amp; Mobile views</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;1,800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(60% 50% at 50% 0%, rgba(255,107,0,.25), transparent 70%), #080808; color: #F5F5F5; font-family: 'Inter', system-ui, sans-serif; }
+    header { text-align: center; padding: 26px 16px 6px; }
+    h1 { margin: 0; font: italic 800 clamp(26px, 5vw, 44px) 'Exo 2', sans-serif; text-transform: uppercase; }
+    h1 em { color: #FF6B00; }
+    header p { margin: 6px 0 0; color: #BDBDBD; }
+    header a { color: #FF8A3D; }
+    .switch { display: inline-flex; gap: 6px; margin-top: 18px; padding: 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(20,18,17,.7); }
+    .switch button {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer;
+      background: transparent; color: #F5F5F5; font: 700 16px 'Exo 2', sans-serif; transition: background-color .2s ease, box-shadow .2s ease;
+    }
+    .switch button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .switch button[aria-pressed="true"] { background: linear-gradient(100deg, #FF7A00, #E8340F); color: #fff; box-shadow: 0 0 22px rgba(255,107,0,.45); }
+    .switch button:focus-visible { outline: 3px solid #FFB000; outline-offset: 3px; }
+    .stage { display: flex; justify-content: center; padding: 26px 16px 50px; }
+    figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: pop .35s cubic-bezier(.2, 1.2, .4, 1); }
+    figcaption { font: 500 13px 'JetBrains Mono', monospace; color: #BDBDBD; letter-spacing: .1em; text-transform: uppercase; }
+    figcaption strong { color: #FF6B00; }
+    iframe { border: 0; transform: scale(var(--s)); transform-origin: 0 0; display: block; }
+    /* Desktop: a 1440x900 page, scaled to fit the window (--s set by script) */
+    .laptop { --s: .6; }
+    .laptop .screen { width: calc(1440px * var(--s)); height: calc(900px * var(--s)); overflow: hidden; border-radius: 12px 12px 0 0; border: 10px solid #1d1d20; border-bottom-width: 14px; background: #000; box-shadow: 0 0 40px rgba(255,107,0,.25); box-sizing: content-box; }
+    .laptop .base { width: calc(1440px * var(--s) + 80px); height: 14px; border-radius: 0 0 14px 14px; background: linear-gradient(#2a2a2e, #141416); margin-top: -14px; }
+    .laptop iframe { width: 1440px; height: 900px; }
+    /* Mobile: a 390x844 page */
+    .phone { --s: .85; }
+    .phone .body { padding: 12px; border-radius: 44px; background: #1d1d20; box-shadow: 0 0 40px rgba(255,107,0,.25), inset 0 0 0 2px #333; }
+    .phone .screen { width: calc(390px * var(--s)); height: calc(844px * var(--s)); overflow: hidden; border-radius: 32px; background: #000; }
+    .phone iframe { width: 390px; height: 844px; }
+    @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { figure { animation: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RoboFiesta'26 · <em>Preview</em></h1>
+    <p>Choose a view. The site inside the frame is live and fully interactive. <a href="index.html">Open the site</a></p>
+    <div class="switch" role="group" aria-label="Choose preview">
+      <button type="button" data-view="desktop" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M1 20h22"></path></svg>Desktop view</button>
+      <button type="button" data-view="mobile" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg>Mobile view</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <figure class="laptop" id="view-desktop">
+      <div class="screen"><iframe data-src="index.html" title="RoboFiesta'26 desktop view (1440 by 900)"></iframe></div>
+      <div class="base" aria-hidden="true"></div>
+      <figcaption><strong>Desktop</strong> · 1440 × 900</figcaption>
+    </figure>
+    <figure class="phone" id="view-mobile" hidden>
+      <div class="body"><div class="screen"><iframe data-src="index.html" title="RoboFiesta'26 mobile view (390 by 844)"></iframe></div></div>
+      <figcaption><strong>Mobile</strong> · 390 × 844</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-view]');
+      var views = { desktop: document.getElementById('view-desktop'), mobile: document.getElementById('view-mobile') };
+
+      function fit() {
+        var room = window.innerHeight - 270;   // space below the header and buttons
+        var w = Math.min(window.innerWidth - 100, 1300);
+        views.desktop.style.setProperty('--s', Math.max(.2, Math.min(.9, w / 1440, room / 900)).toFixed(3));
+        views.mobile.style.setProperty('--s', Math.max(.45, Math.min(1, (room - 20) / 844, (window.innerWidth - 60) / 390)).toFixed(3));
+      }
+
+      function show(name) {
+        Object.keys(views).forEach(function (k) {
+          var on = k === name, frame = views[k].querySelector('iframe');
+          views[k].hidden = !on;
+          // Only the chosen view is loaded; the other is unloaded so it doesn't run in the background.
+          if (on && !frame.getAttribute('src')) frame.src = frame.dataset.src;
+          if (!on) frame.removeAttribute('src');
+        });
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === name)); });
+        history.replaceState(null, '', '#' + name);
+      }
+
+      btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.view); }); });
+      window.addEventListener('resize', fit);
+      fit();
+      show(location.hash === '#mobile' ? 'mobile' : 'desktop');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="inferno">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organizer Dashboard · RoboFiesta'26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,700;1,700;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try { var t = localStorage.getItem('rf-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="admin">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Back to RoboFiesta site">
+        <svg class="brand-mark" viewBox="0 0 48 40" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB000"></stop><stop offset="1" stop-color="#FF2438"></stop></linearGradient></defs>
+          <path d="M10 4h22a10 10 0 0 1 3 19.5L42 36h-9l-6.4-11.5H19L16.5 36H8z" fill="url(#bm)"></path>
+          <path d="M20 11l-1.6 7H28a3.5 3.5 0 0 0 0-7z" fill="#0A0A0A"></path>
+        </svg>
+        <span class="brand-text"><span class="brand-name">Robo<em>Fiesta</em></span><span class="brand-sub">Mission Control · Organizers</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="mode-badge" id="mode-badge"></span>
+        <button class="btn btn-outline" type="button" id="sign-out" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container admin-main">
+    <section class="login-card" id="login" hidden aria-labelledby="login-title">
+      <h1 id="login-title" class="display-title">Organizer <em>sign in</em></h1>
+      <p class="muted">Registration records are private. Sign in with your organizer account.</p>
+      <form id="login-form" novalidate>
+        <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+        <p class="err" id="login-err" role="alert"></p>
+        <button class="btn btn-fire" type="submit" id="login-btn">Sign in</button>
+      </form>
+    </section>
+
+    <section id="dash" hidden aria-labelledby="dash-title">
+      <div class="dash-head">
+        <h1 id="dash-title" class="display-title">Registrations <em>Dashboard</em></h1>
+        <p class="muted" id="dash-note"></p>
+      </div>
+      <div class="stat-grid" id="stats"></div>
+      <div class="dash-grid">
+        <div class="panel">
+          <h2 class="panel-title">By event</h2>
+          <ol class="bars" id="bars"></ol>
+        </div>
+        <div class="panel">
+          <div class="toolbar">
+            <label class="ev-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+              <span class="sr-only">Search participants</span>
+              <input id="q" type="search" placeholder="Search name, email, college, ID" autocomplete="off"></label>
+            <label class="sr-only" for="f-ev">Filter by event</label>
+            <select id="f-ev" class="tool-select"><option value="">All events</option></select>
+            <button class="btn btn-glass" type="button" id="refresh">Refresh</button>
+            <button class="btn btn-fire tool-csv" type="button" id="csv">Export CSV</button>
+          </div>
+          <p class="ev-count" id="count" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="reg-table">
+              <thead><tr><th scope="col">ID</th><th scope="col">Participant</th><th scope="col">Event</th><th scope="col">Team</th><th scope="col">Contact</th><th scope="col">College</th><th scope="col">Status</th><th scope="col">Registered</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="empty-note" id="empty" hidden>No registrations match yet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
