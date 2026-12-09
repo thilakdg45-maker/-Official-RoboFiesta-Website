@@ -1,16 +1,15 @@
 # RoboFiesta'26 — Official Website
 
- A fast, mobile-first, interactive website for RoboFiesta'26, the annual tech fest of RVITM, Bengaluru (9–10 December 2026), built for the **Build Your Web** hackathon.
+**Where Circuits Come Alive.** A fast, mobile-first, interactive website for RoboFiesta'26, the annual tech fest of RVITM, Bengaluru (9–10 December 2026), built for the **Build Your Web** hackathon.
 
 | | |
 |---|---|
-| **Live site** | **[ADD LIVE URL HERE]** (e.g. `https://robofiesta26.vercel.app`) |
-| **Desktop / Mobile preview** | `[LIVE URL]/preview.html` (switch with the *Desktop view* / *Mobile view* buttons) |
-| **Organizer dashboard** | `[LIVE URL]/admin.html` |
-| **Repository** | **[ADD GITHUB REPO URL HERE]** |
-| **Demo video (~2 min)** | **[ADD VIDEO LINK HERE]** |
-| **Team** | **[ADD TEAM NAME AND MEMBERS HERE]** |
-
+| **Live site** | **https://thilakdg45-maker.github.io/-Official-RoboFiesta-Website/** |
+| **Desktop / Mobile preview** | https://thilakdg45-maker.github.io/-Official-RoboFiesta-Website/preview.html |
+| **Organizer dashboard** | https://thilakdg45-maker.github.io/-Official-RoboFiesta-Website/admin.html (demo mode, no login needed) |
+| **Repository** | https://github.com/thilakdg45-maker/-Official-RoboFiesta-Website |
+| **Demo video (~2 min)** | https://drive.google.com/file/d/1LrmOPppg1vHHs9ZgKC4GfEANImoUXkX6/view?usp=sharing |
+| **Team** | **Tech Titans: B Sreyah, Thilak DG, Manasi Akula** |
 ---
 
 ## 1. Problem statement chosen
@@ -27,9 +26,7 @@ Most visitors open the site on a phone from a shared link and want to know **wha
 
 - The public site needs no account.
 - The **organizer dashboard** (`admin.html`) runs in **demo mode** by default. It opens without sign-in and shows the registrations made in your own browser. Register for an event on the main site first, then open the dashboard to see it.
-- If the shared database is connected (see Section 8), organizers sign in with:
-  - Email: **[ADD DEMO ORGANIZER EMAIL]**
-  - Password: **[ADD DEMO ORGANIZER PASSWORD]**
+- If the shared Supabase database is connected later (see Section 8), organizers sign in with the organizer account created in Supabase.
 
 ---
 
@@ -95,7 +92,7 @@ RF-01 robot guide with automatic flips and dances, hologram panel, parallax aren
 | QR codes | `js/vendor/qrcode.js`: QR Code generator by Kazuhiko Arase (MIT licence), bundled locally |
 | Map | Google Maps embed (lazy-loaded) |
 | Database (optional) | Supabase PostgreSQL via its REST API, Supabase Auth for organizers, Row Level Security |
-| Hosting | Vercel or Netlify (static site, free HTTPS) |
+| Hosting | GitHub Pages (static site, free HTTPS) |
 
 ---
 
@@ -127,7 +124,13 @@ RF-01 robot guide with automatic flips and dances, hologram panel, parallax aren
 
 ## 8. Deploy and connect the database
 
+**Deploy (how this site is hosted):**
+The site is deployed with **GitHub Pages** at **https://thilakdg45-maker.github.io/-Official-RoboFiesta-Website/**
+1. The complete site lives at the top level of the public repository (`index.html`, `admin.html`, `preview.html`, `css/`, `js/`, `supabase/`).
+2. Repository **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save**.
+3. Every push to `main` redeploys automatically within a minute or two.
 
+The `RoboFiesta Phase 1–5` folders in the repository are the snapshots uploaded during the hackathon at each 30-minute milestone; the live site is served from the top-level files.
 
 **Database (optional):**
 1. Create a free project at supabase.com.
@@ -155,6 +158,3 @@ All fest facts come from the official site **https://www.robofiesta.in**: organi
 - The RoboFiesta logo mark, the RF-01 robot, all 19 event emblems, the RoboPass and every layout on this site are **original work made during the hackathon**. No other organization's logo, characters or game artwork is used.
 - Third-party code: `js/vendor/qrcode.js` (QR Code generator, © Kazuhiko Arase, MIT licence).
 - "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
-
----
-
