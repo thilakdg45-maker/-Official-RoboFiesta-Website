@@ -1,0 +1,33 @@
+"# -Official-RoboFiesta-Website" 
+A fast, mobile-first website for **RoboFiesta, the robotics festival**: what's on, when, where, and a sign-up you can finish in under a minute.
+
+## Problem statement
+PS2: Official RoboFiesta Website (Build Your Web hackathon, RoboFiesta).
+
+## Tech stack
+- Plain HTML, CSS and JavaScript (no build step, so it loads fast and deploys anywhere)
+- Original SVG robot mascot **RF-01** and event illustrations, canvas ember particles
+- Google Fonts: Exo 2, Inter, JetBrains Mono
+- Hosting: Vercel / Netlify (static)
+
+## Content source
+All fest facts (RoboFiesta'26 by RVITM, 9–10 Dec 2026, 19 events, prizes, fees, team sizes, contacts) come from the official site https://www.robofiesta.in. Timings are tentative, as the official site states. Anything not published there shows as a TBA badge.
+
+## Editing festival details
+All festival content lives in `js/data.js`. Anything set to `null` shows on the site as a dashed **TBA** placeholder. Replace it with the confirmed value.
+
+## Run locally
+Open `index.html` in a browser, or run `npx serve .` in this folder.
+
+## Features so far (Phase 1)
+- Cinematic arena hero: parallax layers, animated floor grid, light streaks, ember particles
+- RF-01 robot: power-on, walk-in, idle, head/eye tracking, wave, point, celebrate, sleep after 25 s idle, 5-click dance
+- "Meet RF-01" guided tour; hologram panel scans whichever event you hover
+- Live fest clock: counts down to opening, shows "We are live!" during the fest and "ended" after
+- 19 official events with live search, category and day filters, reset and empty state
+- Mission Control schedule: day tabs (arrow-key navigation), timeline with Live now / Upcoming / Done based on real IST time
+- Contact section with email, phone, office hours, venue and directions, socials
+- Highlight chips and illustrated event cards with 3D tilt, glare and category colours
+- Event detail dialog with shareable links (`#event/<id>`), Web Share / copy link
+- Three themes (Light, Inferno, Spectrum), saved locally
+- Keyboard accessible, visible focus, respects `prefers-reduced-motion`, plus a pause toggle
